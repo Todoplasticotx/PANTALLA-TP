@@ -1,0 +1,114 @@
+<script>
+const App={
+  configuracion:{},
+  categorias:[],
+  productos:[],
+  promociones:[],
+  categoriaActual:null
+};
+
+window.addEventListener("load",iniciar);
+
+function iniciar(){
+  google.script.run
+    .withSuccessHandler(cargarDatos)
+    .withFailureHandler(mostrarError)
+    .cargarAplicacion();
+
+  document.getElementById("btnVolver").addEventListener("click",volverCategorias);
+  document.getElementById("buscarCategoria").addEventListener("input",filtrarCategorias);
+  document.getElementById("buscarProducto").addEventListener("input",filtrarProductos);
+}
+
+function cargarDatos(datos){
+  App.configuracion=datos.configuracion;
+  App.categorias=datos.categorias;
+  App.productos=datos.productos;
+  App.promociones=datos.promociones;
+
+  document.getElementById("nombreNegocio").textContent=App.configuracion.nombreNegocio;
+  if(App.configuracion.logo){
+    document.getElementById("logo").src=App.configuracion.logo;
+  }
+
+  document.documentElement.style.setProperty("--color-primario",App.configuracion.colorPrimario);
+  document.documentElement.style.setProperty("--color-secundario",App.configuracion.colorSecundario);
+
+  renderCategorias();
+  renderPromociones();
+}
+
+function renderCategorias(){
+  const c=document.getElementById("contenedorCategorias");
+  c.innerHTML="";
+  App.categorias.forEach(cat=>{
+    const card=document.createElement("div");
+    card.className="categoria";
+    card.dataset.nombre=cat.nombre.toLowerCase();
+    card.innerHTML=`<img src="${cat.imagen}"><h3>${cat.nombre}</h3>`;
+    card.onclick=()=>abrirCategoria(cat);
+    c.appendChild(card);
+  });
+}
+
+function abrirCategoria(cat){
+  App.categoriaActual=cat;
+  document.getElementById("tituloCategoria").textContent=cat.nombre;
+  document.getElementById("vistaCategorias").classList.add("oculto");
+  document.getElementById("vistaProductos").classList.remove("oculto");
+  renderProductos();
+}
+
+function volverCategorias(){
+  document.getElementById("vistaProductos").classList.add("oculto");
+  document.getElementById("vistaCategorias").classList.remove("oculto");
+  document.getElementById("buscarProducto").value="";
+}
+
+function renderProductos(){
+  const c=document.getElementById("contenedorProductos");
+  c.innerHTML="";
+  App.productos
+    .filter(p=>p.categoria===App.categoriaActual.id)
+    .forEach(p=>{
+      const card=document.createElement("div");
+      card.className="producto";
+      card.dataset.nombre=(p.producto+" "+p.medida).toLowerCase();
+      card.innerHTML=`
+        <img src="${p.imagen}">
+        <div class="datos">
+          <h3>${p.producto}</h3>
+          <p>${p.medida}</p>
+          <div class="precios">
+            <div>Minorista: <strong>$ ${p.precioMinorista.toLocaleString("es-AR")}</strong></div>
+            <div>Mayorista: <strong>$ ${p.precioMayorista.toLocaleString("es-AR")}</strong></div>
+          </div>
+        </div>`;
+      c.appendChild(card);
+    });
+}
+
+function renderPromociones(){
+  const texto=App.promociones.map(p=>p.texto).join("   ✦   ");
+  document.getElementById("textoPromociones").textContent=texto||"";
+}
+
+function filtrarCategorias(e){
+  const t=e.target.value.toLowerCase();
+  document.querySelectorAll(".categoria").forEach(c=>{
+    c.style.display=c.dataset.nombre.includes(t)?"":"none";
+  });
+}
+
+function filtrarProductos(e){
+  const t=e.target.value.toLowerCase();
+  document.querySelectorAll(".producto").forEach(c=>{
+    c.style.display=c.dataset.nombre.includes(t)?"":"none";
+  });
+}
+
+function mostrarError(err){
+  alert(err.message||err);
+  console.error(err);
+}
+</script>

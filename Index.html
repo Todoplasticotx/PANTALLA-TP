@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Todo Plástico | Consulta de Productos</title>
+<?!= include("Styles"); ?>
+</head>
+<body>
+
+<div id="app">
+
+<header id="header">
+  <img id="logo" alt="Logo">
+  <h1 id="nombreNegocio"></h1>
+</header>
+
+<main id="contenido">
+
+<section id="vistaCategorias" class="vista">
+  <div class="buscador">
+    <input id="buscarCategoria" type="search" placeholder="Buscar categoría...">
+  </div>
+  <div id="contenedorCategorias"></div>
+</section>
+
+<section id="vistaProductos" class="vista oculto">
+  <div class="barraSuperior">
+    <button id="btnVolver">← Categorías</button>
+    <h2 id="tituloCategoria"></h2>
+  </div>
+
+  <div class="buscador">
+    <input id="buscarProducto" type="search" placeholder="Buscar producto...">
+  </div>
+
+  <div id="contenedorProductos"></div>
+</section>
+
+</main>
+
+<footer id="promociones">
+  <div id="textoPromociones">Cargando promociones...</div>
+</footer>
+
+</div>
+
+<?!= include("Scripts"); ?>
+
+</body>
+</html>

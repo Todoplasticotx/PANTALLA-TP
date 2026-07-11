@@ -21,7 +21,6 @@ function obtenerHoja(nombre) {
 
   return hoja;
 }
-
 function obtenerImagenDrive(valor) {
 
   if (!valor) return "";
@@ -54,18 +53,6 @@ function obtenerImagenDrive(valor) {
     ? "https://drive.google.com/uc?export=view&id=" + id
     : "";
 }
-  let id="";
-  let m=valor.match(/\/d\/([^\/]+)/);
-  if(m) id=m[1];
-
-  if(!id){
-    m=valor.match(/[?&]id=([^&]+)/);
-    if(m) id=m[1];
-  }
-
-  return id ? "https://drive.google.com/uc?export=view&id="+id : "";
-}
-
 function obtenerBooleano(v){
   return ["SI","SÍ","TRUE","1","X"].indexOf(String(v).trim().toUpperCase())>-1;
 }
@@ -162,4 +149,8 @@ function cargarAplicacion(){
 
 function pruebaCarga(){
   Logger.log(JSON.stringify(cargarAplicacion(),null,2));
+}
+function pruebaImagenes() {
+  const categorias = obtenerCategorias();
+  Logger.log(JSON.stringify(categorias, null, 2));
 }

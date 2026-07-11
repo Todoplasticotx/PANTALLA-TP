@@ -39,13 +39,26 @@ function cargarDatos(datos){
 }
 
 function renderCategorias(){
+  console.log(App.categorias);
+
+console.log(App.categorias[0]);
   const c=document.getElementById("contenedorCategorias");
   c.innerHTML="";
   App.categorias.forEach(cat=>{
     const card=document.createElement("div");
     card.className="categoria";
     card.dataset.nombre=cat.nombre.toLowerCase();
-    card.innerHTML=`<img src="${cat.imagen}"><h3>${cat.nombre}</h3>`;
+    const img = document.createElement("img");
+img.src = cat.imagen;
+
+img.onload = () => console.log("OK:", cat.nombre, img.naturalWidth, img.naturalHeight);
+img.onerror = () => console.error("ERROR:", cat.nombre, img.src);
+
+const titulo = document.createElement("h3");
+titulo.textContent = cat.nombre;
+
+card.appendChild(img);
+card.appendChild(titulo);;
     card.onclick=()=>abrirCategoria(cat);
     c.appendChild(card);
   });

@@ -22,14 +22,38 @@ function obtenerHoja(nombre) {
   return hoja;
 }
 
-function obtenerImagenDrive(valor){
-  if(!valor) return "";
-  valor=String(valor).trim();
+function obtenerImagenDrive(valor) {
 
-  if(!valor.includes("/")){
-    return "https://drive.google.com/uc?export=view&id="+valor;
+  if (!valor) return "";
+
+  valor = String(valor).trim();
+
+  // Si ya viene en formato uc?export=view&id=..., devolverla tal cual
+  if (valor.includes("uc?export=view&id=")) {
+    return valor;
   }
 
+  let id = "";
+
+  // URL tipo file/d/ID/view
+  let match = valor.match(/\/d\/([^\/]+)/);
+  if (match) id = match[1];
+
+  // URL tipo open?id=ID o thumbnail?id=ID
+  if (!id) {
+    match = valor.match(/[?&]id=([^&]+)/);
+    if (match) id = match[1];
+  }
+
+  // Si solo viene el ID
+  if (!id && !valor.includes("/")) {
+    id = valor;
+  }
+
+  return id
+    ? "https://drive.google.com/uc?export=view&id=" + id
+    : "";
+}
   let id="";
   let m=valor.match(/\/d\/([^\/]+)/);
   if(m) id=m[1];

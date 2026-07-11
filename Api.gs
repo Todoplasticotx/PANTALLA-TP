@@ -5,9 +5,20 @@
  * ==========================================================
  */
 
-function obtenerHoja(nombre){
-  const hoja=SpreadsheetApp.getActive().getSheetByName(nombre);
-  if(!hoja) throw new Error('No existe la hoja "'+nombre+'".');
+const SPREADSHEET_ID = "1WzHJvO1--SVIVnwGae81pZiVNkWYiL7ubhMaPp1UyTY";
+
+function obtenerSpreadsheet() {
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
+}
+
+function obtenerHoja(nombre) {
+  const ss = obtenerSpreadsheet();
+  const hoja = ss.getSheetByName(nombre);
+
+  if (!hoja) {
+    throw new Error('No existe la hoja "' + nombre + '".');
+  }
+
   return hoja;
 }
 
